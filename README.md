@@ -15,11 +15,13 @@ portfolio/
 ├── images
 │    ├── Documentation of LO and Participant.jpg
 |    ├── Documentation of PESMABA Committee.jpg
-|    ├── Prfile.jpg
+|    └── Prfile.jpg
 ├── pages
 │    ├── contact.py         # Portfolio page with detailed project descriptions
 │    ├── experience.py      # Experience page with detailed courses and education description
 │    └── portfolio.py       # Contact page with social links
+├── src
+│    └── styles.css
 ├── Main.py                 # Main Streamlit application
 └── requirements.txt        # Project dependencies
 ```

@@ -124,6 +124,6 @@ def experience():
                 st.markdown(f'<div class="volunteer-detail">🔹 {detail}</div>', unsafe_allow_html=True)
         
         with col2:
-            st.image("images\Documentation of LO and Participant.jpg")
+            st.image("images/Documentation of LO and Participant.jpg")
 
     st.markdown("Check out more details on [my LinkedIn profile](https://www.linkedin.com/in/akmal-shahib-maulana/)")

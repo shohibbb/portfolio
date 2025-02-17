@@ -11,7 +11,7 @@ def load_css(file_name):
         st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
 
 # Panggil fungsi untuk memuat CSS
-load_css("src\styles.css")
+load_css("src/styles.css")
 
 def home():
     st.header("About Me", divider='rainbow')

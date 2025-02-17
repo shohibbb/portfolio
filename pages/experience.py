@@ -125,5 +125,6 @@ def experience():
         
         with col2:
             st.image("images\Documentation_of_LO_and_Participant.jpg")
+            st.image("images/Documentation of LO and Participant.jpg")
 
     st.markdown("Check out more details on [my LinkedIn profile](https://www.linkedin.com/in/akmal-shahib-maulana/)")

@@ -105,7 +105,7 @@ def experience():
     volunteer_data = [
         {
             "title": "Liasion Officer of Pengenalan Studi Mahasiswa Baru(PESMABA) Faculty of Engineering, UMM",
-            "duration": "Feb 2024 - Jul 2024",
+            "duration": "Sep 2022",
             "details": [
                 "Developed the frontend of the NUSABATIK website using HTML, Bootstrap, and JavaScript, ensuring a responsive and user-friendly experience.",
                 "Collaborated with designers, backend developers, and stakeholders to integrate design and functionality seamlessly.",

@@ -42,7 +42,7 @@ def experience():
     course_data = [
         {
         "title": "Dicoding X Id Camp - Machine Learning Path",
-        "duration": "Jan 2025 - Present",
+        "duration": "Sept 2024 - July 2025",
         "details": [
             "Completed foundational courses in Artificial Intelligence (AI), Machine Learning, Data Visualization, and Python programming.",
             "Applied PCA for feature selection in clustering, achieving a silhouette score of 0.88.",

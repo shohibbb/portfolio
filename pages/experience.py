@@ -86,8 +86,8 @@ def experience():
 
     education_data = {
         "institution": "University of Muhammadiyah Malang (B.Sc. in Computer Science)",
-        "duration": "Sep 2020 - Jul 2024",
-        "gpa": "GPA: 3.61/4.00",
+        "duration": "Sep 2020 - Jul 2025",
+        "gpa": "GPA: 3.65/4.00",
         "highlights": ["Capstone Project on Generative Adversarial Attacks", "Specialized in AI & Machine Learning"]
     }
 

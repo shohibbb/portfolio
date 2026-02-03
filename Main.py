@@ -1,7 +1,6 @@
 import streamlit as st
 from pages.experience import experience
-from pages.portfolio import portfolio
-from pages.contact import contact
+from pages.project import project
 
 st.set_page_config(page_title="Portofolio", page_icon="📂", layout="wide", initial_sidebar_state="collapsed")
 
@@ -60,12 +59,12 @@ def home():
 
 # Sidebar Navigation
 st.sidebar.title("Navigation")
-page = st.sidebar.radio("Go to:", ["Home", "Experience", "Project", "Contact"])
+page = st.sidebar.radio("Go to:", ["Home", "Experience", "Project"])
 
 # Centering buttons using a container
 st.markdown('<div class="button-container">', unsafe_allow_html=True)
 
-col1, col2, col3, col4 = st.columns(4)
+col1, col2, col3 = st.columns(3)
 
 with col1:
     if st.button("🏠 Home", key="home", help="Go to Home"):
@@ -75,10 +74,7 @@ with col2:
         st.session_state["page"] = "Experience"
 with col3:
     if st.button("📁 Project", key="Project", help="Go to Project"):
-        st.session_state["page"] = "Portfolio"
-with col4:
-    if st.button("📞 Contact", key="contact", help="Go to Contact"):
-        st.session_state["page"] = "Contact"
+        st.session_state["page"] = "Project"
 
 st.markdown('</div>', unsafe_allow_html=True)  # Closing the div container
 
@@ -91,7 +87,9 @@ if page == "Home":
     home()
 elif page == "Experience":
     experience()
-elif page == "Portfolio":
-    portfolio()
-elif page == "Contact":
-    contact()
+elif page == "Project":
+    project()
+
+# Footer
+from components.footer import render_footer 
+render_footer()

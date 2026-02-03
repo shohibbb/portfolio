@@ -70,10 +70,10 @@ with col1:
     if st.button("🏠 Home", key="home", help="Go to Home"):
         st.session_state["page"] = "Home"
 with col2:
-    if st.button("📜 Experience", key="experience", help="Go to Experience"):
+    if st.button("📜 Experiences", key="experience", help="Go to Experience"):
         st.session_state["page"] = "Experience"
 with col3:
-    if st.button("📁 Project", key="Project", help="Go to Project"):
+    if st.button("📁 Projects", key="Project", help="Go to Project"):
         st.session_state["page"] = "Project"
 
 st.markdown('</div>', unsafe_allow_html=True)  # Closing the div container

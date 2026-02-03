@@ -1,7 +1,7 @@
 import streamlit as st
 
-def portfolio():
-    st.header("📂 Portfolio", divider='rainbow')
+def project():
+    st.header("📂 Project", divider='rainbow')
 
     st.subheader("📊 Project 1: Sentiment Analysis on Tokopedia Mobile Apps")
     st.write("- Menganalisis ulasan aplikasi Tokopedia menggunakan metode sentimen analisis.")

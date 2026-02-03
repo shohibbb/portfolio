@@ -60,7 +60,7 @@ def home():
 
 # Sidebar Navigation
 st.sidebar.title("Navigation")
-page = st.sidebar.radio("Go to:", ["Home", "Experience", "Portfolio", "Contact"])
+page = st.sidebar.radio("Go to:", ["Home", "Experience", "Project", "Contact"])
 
 # Centering buttons using a container
 st.markdown('<div class="button-container">', unsafe_allow_html=True)
@@ -74,7 +74,7 @@ with col2:
     if st.button("📜 Experience", key="experience", help="Go to Experience"):
         st.session_state["page"] = "Experience"
 with col3:
-    if st.button("📁 Portfolio", key="portfolio", help="Go to Portfolio"):
+    if st.button("📁 Project", key="Project", help="Go to Project"):
         st.session_state["page"] = "Portfolio"
 with col4:
     if st.button("📞 Contact", key="contact", help="Go to Contact"):

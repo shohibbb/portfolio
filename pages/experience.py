@@ -1,129 +1,70 @@
 import streamlit as st
 
 def experience():
-    st.header("🎓 Experience", divider='rainbow')
+    st.header("🎓 Experience & Education", divider="rainbow")
 
-    # Custom CSS for styling
-    st.markdown("""
-    <style>
-        .exp-title {
-            font-size: 22px;
-            font-weight: bold;
-            color: #87CEEB; /* Sky Blue */
-        }
-        .exp-duration {
-            font-size: 18px;
-            font-style: italic;
-            color: #D3D3D3; /* Light Gray */
-        }
-        .exp-details {
-            font-size: 16px;
-            color: #E0FFFF; /* Light Cyan */
-        }
-        .volunteer-title {
-            font-size: 20px;
-            font-weight: bold;
-            color: #4A90E2; /* Blue */
-        }
-        .volunteer-duration {
-            font-size: 16px;
-            font-style: italic;
-            color: #6c757d; /* Gray */
-        }
-        .volunteer-detail {
-            font-size: 16px;
-            color: #E0FFFF; /* Light Cyan */
-        }
-    </style>
-    """, unsafe_allow_html=True)
+    # =========================
+    # EDUCATION
+    # =========================
+    st.subheader("🎓 Education")
 
-    # Course Experience
-    st.subheader("📚 Course Experience")
-    course_data = [
-        {
-        "title": "Dicoding X Id Camp - Machine Learning Path",
-        "duration": "Sept 2024 - July 2025",
-        "details": [
-            "Completed foundational courses in Artificial Intelligence (AI), Machine Learning, Data Visualization, and Python programming.",
-            "Applied PCA for feature selection in clustering, achieving a silhouette score of 0.88.",
-            "Built classification models (XGBoost and Logistic Regression) with 1.0 accuracy and F1-score, validating the clustering results.",
-            "Enhanced practical skills in data preprocessing, feature selection, clustering, and classification."
-        ]
-        },
-        {
-            "title": "MSIB Batch 6 - Data Science",
-            "duration": "Feb 2024 - Jul 2024",
-            "details": [
-                "Hands-on experience in data science, NLP (LSTM, Bi-LSTM), and computer vision (CNN).",
-                "Deployed AI models using HTML, CSS, JavaScript, React JS, and Streamlit.",
-                "Performed data analysis using Python, SQL, and R Studio; built dashboards with Google Looker.",
-                "Led the frontend of the NUSABATIK website using HTML, Bootstrap, and JavaScript.",
-                "Delivered two webinars on Data Visualization and Regression Analysis."
-            ]
-        },
-        {
-            "title": "Dicoding X Id Camp - Data Science Path (Beginner Course)",
-            "duration": "Sep 2023 - Nov 2023",
-            "details": [
-                "Built a strong foundation in data science and analytics.",
-                "Mastered Python, SQL, and data visualization techniques.",
-                "Gained hands-on experience with libraries like Pandas, NumPy, and Matplotlib.",
-                "Explored basic machine learning algorithms and predictive modeling."
-            ]
-        },
-    ]
+    st.markdown("**University of Muhammadiyah Malang**  \n"
+                "Bachelor of Computer Science (Informatics) | Aug 2021 – May 2025")
+    st.write(
+        "- Focused on data science, machine learning, and artificial intelligence.\n"
+        "- Capstone project: *Generative Adversarial Attacks (GAA) on Text Data*.\n"
+        "- Built strong foundations in algorithms, data structures, databases, and software development."
+    )
 
-    for course in course_data:
-        with st.container():
-            st.markdown(f'<div class="exp-title">{course["title"]}</div>', unsafe_allow_html=True)
-            st.markdown(f'<div class="exp-duration">{course["duration"]}</div>', unsafe_allow_html=True)
-            for detail in course["details"]:
-                st.markdown(f'<div class="exp-details">🔹 {detail}</div>', unsafe_allow_html=True)
-            st.markdown('</div>', unsafe_allow_html=True)
+    st.markdown("**Dicoding Academy**  \n"
+                "Machine Learning Path | Sep 2024 – Mar 2025")
+    st.write(
+        "- Completed structured learning path in Machine Learning.\n"
+        "- Studied supervised & unsupervised learning, data preprocessing, and model evaluation.\n"
+        "- Hands-on implementation using Python, Pandas, Scikit-learn, and TensorFlow."
+    )
 
-    # Education Section
-    st.subheader("🏫 Education")
+    # =========================
+    # VOLUNTEER & PROGRAMS
+    # =========================
+    st.subheader("🤝 Volunteer & Programs")
 
-    education_data = {
-        "institution": "University of Muhammadiyah Malang (B.Sc. in Computer Science)",
-        "duration": "Sep 2020 - Jul 2025",
-        "gpa": "GPA: 3.65/4.00",
-        "highlights": ["Capstone Project on Generative Adversarial Attacks", "Specialized in AI & Machine Learning"]
-    }
+    st.markdown("**Dicoding Indonesia – Code Reviewer**  \n"
+                "Dec 2025 – Present")
+    st.write(
+        "- Reviewed student submissions with focus on code quality, correctness, and best practices.\n"
+        "- Evaluated Python-based projects in data analysis, machine learning, and AI.\n"
+        "- Provided structured feedback to help learners improve their technical skills."
+    )
 
-    with st.container():
-        st.markdown(f'<div class="exp-title">{education_data["institution"]}</div>', unsafe_allow_html=True)
-        st.markdown(f'<div class="exp-duration">📅 {education_data["duration"]}</div>', unsafe_allow_html=True)
-        st.markdown(f'<div class="exp-details">🎓 {education_data["gpa"]}</div>', unsafe_allow_html=True)
-        for highlight in education_data["highlights"]:
-            st.markdown(f'<div class="exp-details">🔹 {highlight}</div>', unsafe_allow_html=True)
-        st.markdown('</div>', unsafe_allow_html=True)
+    st.markdown("**Indosat Ooredoo Hutchison Digital Camp**  \n"
+                "Machine Learning Engineer Program | Sep 2024 – Jul 2025")
+    st.write(
+        "- Built end-to-end machine learning projects, from data preparation to evaluation.\n"
+        "- Developed sentiment analysis models using GRU with 81% accuracy.\n"
+        "- Implemented recommendation systems using content-based and collaborative filtering.\n"
+        "- Explored ML system design, scalability, and deployment strategies."
+    )
 
-    # Volunteer
-    st.subheader("🤝 Volunteers")
+    st.markdown("**BISA AI Academy**  \n"
+                "Student Trainee – Data Science & AI | Feb 2024 – Jul 2024")
+    st.write(
+        "- Learned core concepts of data science, NLP, and computer vision.\n"
+        "- Implemented CNN-based image classification and NLP models (LSTM, Bi-LSTM).\n"
+        "- Created dashboards using Google Looker and deployed models via Streamlit and web technologies."
+    )
 
-    volunteer_data = [
-        {
-            "title": "Liasion Officer of Pengenalan Studi Mahasiswa Baru(PESMABA) Faculty of Engineering, UMM",
-            "duration": "Sep 2022",
-            "details": [
-                "Developed the frontend of the NUSABATIK website using HTML, Bootstrap, and JavaScript, ensuring a responsive and user-friendly experience.",
-                "Collaborated with designers, backend developers, and stakeholders to integrate design and functionality seamlessly.",
-                "Ensured pixel-perfect implementation and optimized website performance."
-            ]
-        },
-    ]
+    st.markdown("**NUSA BATIK Capstone Project**  \n"
+                "Frontend Developer (Hipster)")
+    st.write(
+        "- Developed responsive website interface using HTML, CSS, Bootstrap, and JavaScript.\n"
+        "- Collaborated with designers and ML engineers in a cross-functional team.\n"
+        "- Focused on usability, performance, and accessibility."
+    )
 
-    for volunteer in volunteer_data:
-        col1, col2 = st.columns([6, 2])
-
-        with col1:
-            st.markdown(f'<div class="volunteer-title">{volunteer["title"]}</div>', unsafe_allow_html=True)
-            st.markdown(f'<div class="volunteer-duration">{volunteer["duration"]}</div>', unsafe_allow_html=True)
-            for detail in volunteer["details"]:
-                st.markdown(f'<div class="volunteer-detail">🔹 {detail}</div>', unsafe_allow_html=True)
-        
-        with col2:
-            st.image("images/Documentation_of_LO_and_Participant.jpg")
-
-    st.markdown("Check out more details on [my LinkedIn profile](https://www.linkedin.com/in/akmal-shahib-maulana/)")
+    st.markdown("**Public Speaker – Data Science Webinars**")
+    st.write(
+        "- Delivered webinars on Data Visualization and Regression Analysis.\n"
+        "- Simplified complex data concepts for a broad audience.\n"
+        "- Strengthened communication and presentation skills."
+    )

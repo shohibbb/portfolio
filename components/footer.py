@@ -23,6 +23,13 @@ def render_footer():
 
     col1, col2, col3 = st.columns(3)
 
+    st.markdown(
+        "<div style='opacity:0.6; font-size:14px; text-align:center;'>"
+        "© 2026 Akmal Shahib Maulana | Data & AI Portfolio"
+        "</div>",
+        unsafe_allow_html=True
+    )
+    
     with col1:
         st.markdown(email_logo, unsafe_allow_html=True)
         st.markdown(email)
@@ -34,10 +41,3 @@ def render_footer():
     with col3:
         st.markdown(github_logo, unsafe_allow_html=True)
         st.markdown(f"[GitHub]({github_link})")
-
-st.markdown(
-    "<div style='opacity:0.6; font-size:14px; text-align:center;'>"
-    "© 2026 Akmal Shahib Maulana | Data & AI Portfolio"
-    "</div>",
-    unsafe_allow_html=True
-)

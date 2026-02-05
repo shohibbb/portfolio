@@ -53,7 +53,7 @@ def project():
         "- **Techniques:** Convolutional Neural Network (CNN), image classification, HTML, Bootstrap, JavaScript.\n"
         "- **Achievement:** Menghasilkan sistem klasifikasi pola batik berbasis web yang dapat digunakan secara interaktif oleh pengguna."
     )
-    st.write("🔗 [GitHub](https://github.com/shohibbb/Nusa-Batik)")
+    st.write("🔗 [Demo](https://shohibbb.github.io/Nusa-Batik/)")
 
     # =========================
     # Project 5

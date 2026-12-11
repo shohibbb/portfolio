@@ -88,7 +88,7 @@ export const PROFILE = {
   email: "akmalshahibmaulana@gmail.com",
   linkedin: "https://www.linkedin.com/in/akmshbm",
   github: "https://github.com/shohibbb",
-  avatar: "/images/profile.jpg",
+  avatar: "/images/profile.webp",
   skillsetPdf: "/docs/skillset-ai-engineer.pdf",
   about: {
     en: [
@@ -389,8 +389,8 @@ export const PROJECTS: ProjectItem[] = [
       en: "Delivered an interactive web-based batik pattern classifier with responsive UI as Frontend Developer (Hipster).",
       id: "Menghasilkan sistem klasifikasi pola batik berbasis web yang interaktif dan responsif sebagai Frontend Developer (Hipster).",
     },
-    image: "/images/nusa-batik-intro.png",
-    gallery: ["/images/nusa-batik-intro.png", "/images/nusa-batik-deck.png"],
+    image: "/images/nusa-batik-intro.webp",
+    gallery: ["/images/nusa-batik-intro.webp", "/images/nusa-batik-deck.webp"],
     links: [
       {
         label: { en: "Live Demo", id: "Demo Web" },
@@ -530,7 +530,7 @@ export const CERTIFICATES: CertificateItem[] = [
     issuer: "DOT Indonesia",
     year: "2026",
     category: "certificate",
-    previewImage: "/certificates/dot-ai-engineer-intern.jpg",
+    previewImage: "/certificates/dot-ai-engineer-intern.webp",
     description: {
       en: "Internship completion certificate as AI Engineer Intern at DOT Indonesia.",
       id: "Sertifikat penyelesaian magang sebagai AI Engineer Intern di DOT Indonesia.",
@@ -545,10 +545,10 @@ export const CERTIFICATES: CertificateItem[] = [
     issuer: "Dicoding Indonesia",
     year: "2026",
     category: "certificate",
-    previewImage: "/certificates/rc26-apresiasi.jpg",
+    previewImage: "/certificates/rc26-apresiasi.webp",
     gallery: [
-      "/certificates/rc26-apresiasi.jpg",
-      "/certificates/rc26-final-recap.jpg",
+      "/certificates/rc26-apresiasi.webp",
+      "/certificates/rc26-final-recap.webp",
     ],
     description: {
       en: "Appreciation certificate and final mentoring recap as Capstone Advisor (5.00/5.00 mentee rating).",
@@ -594,7 +594,7 @@ export const CERTIFICATES: CertificateItem[] = [
     issuer: "CertNexus / BISA AI",
     year: "2024",
     category: "certificate",
-    previewImage: "/certificates/aibiz.png",
+    previewImage: "/certificates/aibiz.webp",
     description: {
       en: "Foundational certification in Artificial Intelligence concepts for business.",
       id: "Sertifikasi dasar penerapan Artificial Intelligence untuk kebutuhan bisnis.",
@@ -609,7 +609,7 @@ export const CERTIFICATES: CertificateItem[] = [
     issuer: "CertNexus / BISA AI",
     year: "2024",
     category: "certificate",
-    previewImage: "/certificates/dsbiz.png",
+    previewImage: "/certificates/dsbiz.webp",
     description: {
       en: "Certification covering data science principles and analytical workflows.",
       id: "Sertifikasi prinsip dasar data science dan alur kerja analitik.",
@@ -624,7 +624,7 @@ export const CERTIFICATES: CertificateItem[] = [
     issuer: "BISA AI Academy",
     year: "2024",
     category: "certificate",
-    previewImage: "/certificates/narasumber-1.png",
+    previewImage: "/certificates/narasumber-1.webp",
     description: {
       en: "Speaker certificate for delivering 'DATA VISUALIZATION: Visualizing Data for Better Understanding'.",
       id: "Sertifikat narasumber webinar 'DATA VISUALIZATION: Visualizing Data for Better Understanding'.",
@@ -639,7 +639,7 @@ export const CERTIFICATES: CertificateItem[] = [
     issuer: "BISA AI Academy",
     year: "2024",
     category: "certificate",
-    previewImage: "/certificates/narasumber-2.png",
+    previewImage: "/certificates/narasumber-2.webp",
     description: {
       en: "Speaker certificate for delivering 'Demystifying Regression: A Practical Approach to Data-Driven Decision Making'.",
       id: "Sertifikat narasumber webinar 'Demystifying Regression: A Practical Approach to Data-Driven Decision Making'.",
@@ -654,10 +654,10 @@ export const CERTIFICATES: CertificateItem[] = [
     issuer: "University of Muhammadiyah Malang",
     year: "2023",
     category: "documentation",
-    previewImage: "/images/pesmaba-committee.jpg",
+    previewImage: "/images/pesmaba-committee.webp",
     gallery: [
-      "/images/pesmaba-committee.jpg",
-      "/images/lo-participant.jpg",
+      "/images/pesmaba-committee.webp",
+      "/images/lo-participant.webp",
     ],
     description: {
       en: "Committee documentation from the PESMABA orientation event serving in the Liaison Officer (LO) division alongside participants.",

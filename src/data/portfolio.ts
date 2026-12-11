@@ -133,9 +133,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: "data-eng",
     title: { en: "Data Engineering & Analytics", id: "Data Engineering & Analitik" },
     items: [
-      "ETL Pipelines",
+      "ETL Pipelines (Apache NiFi)",
       "n8n Automation",
-      "SQL / MySQL / DBMS",
+      "SQL (MySQL & PostgreSQL)",
       "Google Apps Script",
       "Data Visualization",
       "Google Looker",
@@ -168,12 +168,12 @@ export const EXPERIENCES: ExperienceItem[] = [
     type: "work",
     highlights: {
       en: [
-        "Architected and deployed end-to-end automated workflows using n8n to streamline critical operational processes, including automated GitLab ticketing systems and continuous deployment pipelines.",
-        "Developed an automated monthly broadcasting system for the Human Capital (HC) team utilizing Google Apps Script to ensure reliable and timely distribution of internal updates.",
+        "Designed, configured, and maintained ETL data pipelines using Apache NiFi to ensure smooth and reliable data ingestion and transformation across systems.",
+        "Authored and optimized SQL queries across MySQL and PostgreSQL databases, maintaining data integrity, schema consistency, and overall database health.",
       ],
       id: [
-        "Merancang dan men-deploy alur kerja otomasi end-to-end dengan n8n untuk proses operasional inti, termasuk sistem tiket GitLab otomatis dan pipeline continuous deployment.",
-        "Membangun sistem siaran bulanan otomatis untuk tim Human Capital (HC) menggunakan Google Apps Script agar distribusi informasi internal berjalan tepat waktu.",
+        "Merancang, mengonfigurasi, dan mengelola pipeline ETL menggunakan Apache NiFi untuk memastikan alur ekstraksi, transformasi, dan pemuatan data berjalan andal.",
+        "Menulis serta mengoptimalkan kueri SQL pada database MySQL dan PostgreSQL guna menjaga integritas data, konsistensi skema, dan performa sistem database yang baik.",
       ],
     },
   },
@@ -189,9 +189,13 @@ export const EXPERIENCES: ExperienceItem[] = [
     type: "work",
     highlights: {
       en: [
+        "Architected and deployed end-to-end automated workflows using n8n to streamline critical operational processes, including automated GitLab ticketing systems and continuous deployment pipelines.",
+        "Developed an automated monthly broadcasting system for the Human Capital (HC) team utilizing Google Apps Script to ensure reliable and timely distribution of internal updates.",
         "Acted as a core development team member for an AI Clipper web application, collaborating across functional roles to align technical implementation with system requirements and user needs.",
       ],
       id: [
+        "Merancang dan men-deploy alur kerja otomasi end-to-end dengan n8n untuk proses operasional inti, termasuk sistem tiket GitLab otomatis dan pipeline continuous deployment.",
+        "Membangun sistem siaran bulanan otomatis untuk tim Human Capital (HC) menggunakan Google Apps Script agar distribusi informasi internal berjalan tepat waktu.",
         "Berperan sebagai anggota inti tim pengembangan aplikasi web AI Clipper, berkolaborasi lintas fungsi untuk menyelaraskan implementasi teknis dengan kebutuhan sistem dan pengguna.",
       ],
     },

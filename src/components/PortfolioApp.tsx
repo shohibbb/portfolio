@@ -9,25 +9,64 @@ import {
   type Locale,
   type ProjectItem,
 } from "@/data/portfolio";
-import { Navbar } from "./Navbar";
+import { Navbar, type Theme } from "./Navbar";
 import { Hero } from "./Hero";
-import { ExperienceSection } from "./ExperienceSection";
 import { ProjectsSection } from "./ProjectsSection";
+import { CapabilitiesSection } from "./CapabilitiesSection";
+import { ExperienceSection } from "./ExperienceSection";
 import { CertificatesSection } from "./CertificatesSection";
 import { Footer } from "./Footer";
 import { Modal } from "./Modal";
 import { Toast } from "./Toast";
 
-const SECTION_IDS = ["about", "experience", "projects", "certificates", "contact"];
+const SECTION_IDS = [
+  "about",
+  "projects",
+  "capabilities",
+  "experience",
+  "certificates",
+  "contact",
+];
 
 export function PortfolioApp() {
   const [locale, setLocale] = useState<Locale>("en");
+  const [theme, setTheme] = useState<Theme>("dark");
   const [activeSection, setActiveSection] = useState<string>("about");
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
+    null
+  );
   const [selectedCertificate, setSelectedCertificate] =
     useState<CertificateItem | null>(null);
   const [activePdfIndex, setActivePdfIndex] = useState(0);
+
+  const applyThemeToDom = (nextTheme: Theme) => {
+    const root = document.documentElement;
+    root.setAttribute("data-theme", nextTheme);
+    if (nextTheme === "dark") {
+      root.classList.add("dark");
+      root.classList.remove("light");
+    } else {
+      root.classList.remove("dark");
+      root.classList.add("light");
+    }
+  };
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") {
+        applyThemeToDom(saved);
+        if (saved !== "dark") {
+          window.requestAnimationFrame(() => setTheme(saved));
+        }
+        return;
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+    applyThemeToDom("dark");
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -53,6 +92,19 @@ export function PortfolioApp() {
     setLocale((prev) => (prev === "en" ? "id" : "en"));
   };
 
+  const handleToggleTheme = () => {
+    setTheme((prev) => {
+      const next = prev === "dark" ? "light" : "dark";
+      applyThemeToDom(next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch {
+        // Ignore storage access errors
+      }
+      return next;
+    });
+  };
+
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
@@ -75,16 +127,25 @@ export function PortfolioApp() {
       <Navbar
         locale={locale}
         onToggleLocale={handleToggleLocale}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
         activeSection={activeSection}
       />
 
       <main className="flex-1">
         <Hero locale={locale} onCopyEmail={handleCopyEmail} />
-        <ExperienceSection locale={locale} />
         <ProjectsSection
           locale={locale}
           onSelectProject={setSelectedProject}
         />
+        <CapabilitiesSection
+          locale={locale}
+          onSelectCertificate={(cert) => {
+            setActivePdfIndex(0);
+            setSelectedCertificate(cert);
+          }}
+        />
+        <ExperienceSection locale={locale} />
         <CertificatesSection
           locale={locale}
           onSelectCertificate={(cert) => {
@@ -101,7 +162,9 @@ export function PortfolioApp() {
         isOpen={Boolean(selectedProject)}
         onClose={() => setSelectedProject(null)}
         title={selectedProject ? selectedProject.title[locale] : ""}
-        subtitle={selectedProject ? selectedProject.categoryLabel[locale] : undefined}
+        subtitle={
+          selectedProject ? selectedProject.categoryLabel[locale] : undefined
+        }
       >
         {selectedProject && (
           <div className="space-y-5">
@@ -110,7 +173,7 @@ export function PortfolioApp() {
                 {selectedProject.gallery.map((imgSrc) => (
                   <div
                     key={imgSrc}
-                    className="relative aspect-video w-full overflow-hidden rounded-lg border border-zinc-200"
+                    className="relative aspect-video w-full overflow-hidden rounded-xl border border-[var(--border-subtle)]"
                   >
                     <Image
                       src={imgSrc}
@@ -125,7 +188,7 @@ export function PortfolioApp() {
             )}
 
             {selectedProject.embedUrl && (
-              <div className="overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50">
+              <div className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
                 <iframe
                   src={selectedProject.embedUrl}
                   title={selectedProject.title[locale]}
@@ -136,39 +199,41 @@ export function PortfolioApp() {
             )}
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-4">
-                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4">
+                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                   {locale === "en" ? "Objective" : "Tujuan"}
                 </p>
-                <p className="mt-1.5 text-sm leading-relaxed text-zinc-800">
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-primary)]">
                   {selectedProject.objective[locale]}
                 </p>
               </div>
-              <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-4">
-                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500">
-                  {locale === "en" ? "Modeling & Architecture" : "Pemodelan & Arsitektur"}
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4">
+                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                  {locale === "en"
+                    ? "Modeling & Architecture"
+                    : "Pemodelan & Arsitektur"}
                 </p>
-                <p className="mt-1.5 text-sm leading-relaxed text-zinc-800">
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-primary)]">
                   {selectedProject.modeling[locale]}
                 </p>
               </div>
             </div>
 
-            <div className="rounded-lg border border-zinc-200 bg-white p-4">
-              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500">
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                 {locale === "en" ? "Key Outcome" : "Hasil Utama"}
               </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-zinc-800">
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-primary)]">
                 {selectedProject.achievement[locale]}
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-zinc-200 pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-4">
               <div className="flex flex-wrap gap-1.5">
                 {selectedProject.techniques.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded border border-zinc-200 bg-zinc-50 px-2.5 py-1 font-mono text-xs text-zinc-700"
+                    className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)]"
                   >
                     {tech}
                   </span>
@@ -182,7 +247,7 @@ export function PortfolioApp() {
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="cursor-pointer inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-blue-700"
+                    className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-blue-700"
                   >
                     <span>{link.label[locale]}</span>
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -213,7 +278,7 @@ export function PortfolioApp() {
                 {selectedCertificate.gallery.map((imgSrc) => (
                   <div
                     key={imgSrc}
-                    className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50"
+                    className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]"
                   >
                     <Image
                       src={imgSrc}
@@ -227,7 +292,7 @@ export function PortfolioApp() {
               </div>
             ) : (
               selectedCertificate.previewImage && (
-                <div className="relative aspect-[4/3] max-h-[65vh] w-full overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50">
+                <div className="relative aspect-[4/3] max-h-[65vh] w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
                   <Image
                     src={selectedCertificate.previewImage}
                     alt={selectedCertificate.title[locale]}
@@ -249,10 +314,10 @@ export function PortfolioApp() {
                           key={pdf.url}
                           type="button"
                           onClick={() => setActivePdfIndex(idx)}
-                          className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-medium transition-colors duration-150 ${
+                          className={`cursor-pointer rounded-xl px-3 py-1.5 text-xs font-medium transition-colors duration-150 ${
                             activePdfIndex === idx
-                              ? "bg-zinc-900 text-white"
-                              : "border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100"
+                              ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-950"
+                              : "border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                           }`}
                         >
                           {pdf.label[locale]}
@@ -260,7 +325,7 @@ export function PortfolioApp() {
                       ))}
                     </div>
                   )}
-                  <div className="overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50">
+                  <div className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
                     <iframe
                       src={
                         selectedCertificate.pdfUrls[activePdfIndex]?.url ??
@@ -278,7 +343,7 @@ export function PortfolioApp() {
                       }
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="cursor-pointer inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-blue-700"
+                      className="cursor-pointer inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-blue-700"
                     >
                       <Download className="h-3.5 w-3.5" />
                       <span>
@@ -291,7 +356,7 @@ export function PortfolioApp() {
                 </div>
               )}
 
-            <p className="text-sm leading-relaxed text-zinc-600">
+            <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
               {selectedCertificate.description[locale]}
             </p>
           </div>

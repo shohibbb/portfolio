@@ -13,9 +13,9 @@ export function Toast({ message }: ToastProps) {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 rounded-lg border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm font-medium text-white shadow-lg transition-all duration-200"
+      className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-3 text-sm font-medium text-[var(--text-primary)] shadow-lg transition-all duration-200"
     >
-      <CheckCircle2 className="h-4 w-4 text-blue-400 shrink-0" />
+      <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-500" />
       <span>{message}</span>
     </div>
   );

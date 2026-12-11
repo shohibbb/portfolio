@@ -567,7 +567,8 @@ export const CERTIFICATES: CertificateItem[] = [
     },
     issuer: "BISA AI Academy & Kemendikbudristek",
     year: "2024",
-    category: "pdf",
+    category: "certificate",
+    previewImage: "/docs/sertifikat-studi-independen.webp",
     pdfUrls: [
       {
         label: {
@@ -576,17 +577,10 @@ export const CERTIFICATES: CertificateItem[] = [
         },
         url: "/docs/sertifikat-transkrip-msib-6.pdf",
       },
-      {
-        label: {
-          en: "Ministry Certificate (Kemendikbudristek)",
-          id: "Sertifikat Kepesertaan (Kemendikbudristek)",
-        },
-        url: "/docs/sertifikat-studi-independen.pdf",
-      },
     ],
     description: {
-      en: "Two official certificates from the same MSIB Batch 6 Independent Study program: one from BISA AI Academy (with transcript) and one from the Ministry.",
-      id: "Dua sertifikat resmi dari kegiatan MSIB Batch 6 Studi Independen yang sama: sertifikat & transkrip dari BISA AI Academy dan sertifikat kepesertaan dari Kementerian.",
+      en: "Official MSIB Batch 6 Independent Study certificate (Kemendikbudristek) and company certificate & transcript (BISA AI Academy).",
+      id: "Sertifikat resmi MSIB Batch 6 Studi Independen (Kemendikbudristek) beserta sertifikat & transkrip perusahaan (BISA AI Academy).",
     },
   },
   {

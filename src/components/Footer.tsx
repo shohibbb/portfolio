@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail, Copy, ExternalLink } from "lucide-react";
+import { Mail, MapPin, Globe, ArrowUpRight, Sparkles } from "lucide-react";
 import { PROFILE, type Locale } from "@/data/portfolio";
 
 interface FooterProps {
@@ -10,60 +10,117 @@ interface FooterProps {
 
 export function Footer({ locale, onCopyEmail }: FooterProps) {
   return (
-    <footer id="contact" className="bg-[#FAFAFA] py-14">
+    <footer
+      id="contact"
+      className="pt-8 pb-12 transition-colors duration-300"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-8 border-b border-zinc-200 pb-10 md:flex-row md:items-center">
-          <div className="max-w-lg">
-            <h2 className="text-2xl font-bold tracking-tight text-zinc-950">
-              {locale === "en" ? "Get in Touch" : "Mari Terhubung"}
-            </h2>
-            <p className="mt-2 text-sm text-zinc-600">
-              {locale === "en"
-                ? "Open to discussions on AI Engineering, Data Science, ETL automation, and collaborative projects."
-                : "Terbuka untuk diskusi seputar AI Engineering, Data Science, otomasi ETL, dan kolaborasi proyek."}
-            </p>
+        <div
+          style={{ backgroundImage: "var(--cta-spotlight)" }}
+          className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 transition-colors duration-300 sm:p-10"
+        >
+          <div className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            {/* Left Big Display Statement */}
+            <div className="lg:col-span-5">
+              <div className="flex items-start gap-2">
+                <h2 className="font-editorial text-4xl font-bold uppercase leading-[0.9] tracking-tight text-[var(--text-primary)] sm:text-5xl">
+                  {locale === "en" ? (
+                    <>
+                      LET&apos;S BUILD
+                      <br />
+                      SOMETHING
+                      <br />
+                      IMPACTFUL
+                    </>
+                  ) : (
+                    <>
+                      MARI BANGUN
+                      <br />
+                      SOLUSI YANG
+                      <br />
+                      BERDAMPAK
+                    </>
+                  )}
+                </h2>
+                <Sparkles className="mt-1 h-4 w-4 shrink-0 text-[var(--text-secondary)]" />
+              </div>
+            </div>
+
+            {/* Center Pitch + Pill CTA */}
+            <div className="space-y-4 lg:col-span-4">
+              <p className="text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+                {locale === "en"
+                  ? "Open for AI Engineering, Data Science, ETL pipeline roles, and collaborative projects."
+                  : "Terbuka untuk peran AI Engineering, Data Science, pipeline ETL, dan kolaborasi proyek."}
+              </p>
+
+              <button
+                type="button"
+                onClick={onCopyEmail}
+                className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[var(--pill-bg)] px-5 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--pill-text)] transition-colors duration-300 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)]"
+              >
+                <span>
+                  {locale === "en"
+                    ? "LET'S WORK TOGETHER"
+                    : "MARI BERKOLABORASI"}
+                </span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+
+            {/* Right Contact Details */}
+            <div className="space-y-2.5 font-mono text-xs text-[var(--text-secondary)] lg:col-span-3">
+              <button
+                type="button"
+                onClick={onCopyEmail}
+                className="cursor-pointer flex items-center gap-2.5 text-left transition-colors hover:text-[var(--text-primary)]"
+              >
+                <Mail className="h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)]" />
+                <span className="truncate">{PROFILE.email}</span>
+              </button>
+
+              <div className="flex items-center gap-2.5">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)]" />
+                <span>{PROFILE.location}</span>
+              </div>
+
+              <a
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cursor-pointer flex items-center gap-2.5 transition-colors hover:text-[var(--text-primary)]"
+              >
+                <Globe className="h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)]" />
+                <span>linkedin.com/in/akmshbm</span>
+              </a>
+            </div>
           </div>
+        </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={onCopyEmail}
-              className="cursor-pointer inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-            >
-              <Mail className="h-4 w-4 text-blue-400" />
-              <span>{PROFILE.email}</span>
-              <Copy className="h-3.5 w-3.5 text-zinc-400" />
-            </button>
+        <div className="mt-8 flex flex-col items-start justify-between gap-3 font-mono text-[11px] text-[var(--text-secondary)] sm:flex-row sm:items-center">
+          <p>© 2026 {PROFILE.name}. All Rights Reserved.</p>
 
+          <div className="flex items-center gap-3">
+            <span className="uppercase tracking-wider">
+              {locale === "en" ? "LET'S CONNECT" : "TERHUBUNG"}
+            </span>
             <a
               href={PROFILE.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="cursor-pointer inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-900 transition-colors duration-150 hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              className="cursor-pointer rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[var(--text-primary)] transition-colors duration-300 hover:border-[var(--border-strong)]"
             >
-              <span>LinkedIn</span>
-              <ExternalLink className="h-3.5 w-3.5 text-zinc-500" />
+              in
             </a>
-
             <a
               href={PROFILE.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="cursor-pointer inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-900 transition-colors duration-150 hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              className="cursor-pointer rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[var(--text-primary)] transition-colors duration-300 hover:border-[var(--border-strong)]"
             >
-              <span>GitHub</span>
-              <ExternalLink className="h-3.5 w-3.5 text-zinc-500" />
+              gh
             </a>
           </div>
-        </div>
-
-        <div className="mt-8 flex flex-col items-start justify-between gap-2 font-mono text-xs text-zinc-500 sm:flex-row sm:items-center">
-          <p>© 2026 {PROFILE.name}</p>
-          <p>
-            {locale === "en"
-              ? "Built with Next.js & Tailwind CSS"
-              : "Dibangun dengan Next.js & Tailwind CSS"}
-          </p>
         </div>
       </div>
     </footer>

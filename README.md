@@ -1,77 +1,30 @@
-# 📊 Personal Portfolio Web Application
+# Akmal Shahib Maulana — AI Engineer & Data Scientist Portfolio
 
-A web application showcasing my personal projects, skills, and contact information using **Streamlit**.
+Personal portfolio built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**, ready for deployment on **Vercel**.
 
-## 🛠 Technologies Used
+## Features
+- **Bilingual (EN / ID)** language toggle across all sections
+- **Experience & Education** timeline with verified metrics
+- **Projects & Research** with category filtering and detail/poster modal
+- **Credentials & Documentation** gallery with image lightbox and PDF viewer
+- **Copy Email** action with toast notification
 
-- **Python**: Core programming language
-- **Streamlit**: Web framework for building interactive UIs
-- **Font Awesome**: For social media icons
-
-## 📂 Project Structure
-
-```
-portfolio/
-├── images
-│    ├── Documentation of LO and Participant.jpg
-|    ├── Documentation of PESMABA Committee.jpg
-|    └── Prfile.jpg
-├── pages
-│    ├── contact.py         # Portfolio page with detailed project descriptions
-│    ├── experience.py      # Experience page with detailed courses and education description
-│    └── portfolio.py       # Contact page with social links
-├── src
-│    └── styles.css
-├── Main.py                 # Main Streamlit application
-└── requirements.txt        # Project dependencies
-```
-
-## ✨ Features
-
-- **Home Page**: Introduction and overview.
-- **Portfolio Page**: Displays in-depth information about my technical projects.
-- **Contact Page**: Links to email, GitHub, and LinkedIn with custom icons.
-
-## 🚀 Getting Started
-
-### 1. Clone the Repository
+## Local Development
 
 ```bash
-git clone https://github.com/shohibbb/portfolio-web.git
-cd portfolio-web
+npm install
+npm run dev
 ```
 
-### 2. Set Up the Environment
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-Ensure you have Python installed and create a virtual environment (optional but recommended).
+## Build & Verification
 
 ```bash
-python -m venv venv
-source venv/bin/activate  # On Windows use 'venv\Scripts\activate'
+npm run lint
+npx tsc --noEmit
+npm run build
 ```
 
-### 3. Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Run the Application
-
-```bash
-streamlit run app.py
-```
-
-## 📧 Contact Me
-
-- 📬 Email: [akmalshahibmaulana@gmail.com](mailto:akmalshahibmaulana@gmail.com)
-- 💼 LinkedIn: [akmal-shahib-maulana](https://www.linkedin.com/in/akmal-shahib-maulana/)
-- 🧑‍💻 GitHub: [shohibbb](https://github.com/shohibbb)
-
-## 📜 License
-
-This project is licensed under the **MIT License**.
-
-### ⭐️ Show Your Support
-
-If you find this project helpful, consider giving it a **star**!
+## Deployment
+Push this repository to GitHub (Public or Private) and import it into [Vercel](https://vercel.com) for zero-configuration deployment.

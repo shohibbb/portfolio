@@ -31,8 +31,12 @@ export function ExperienceSection({ locale }: ExperienceSectionProps) {
           {EXPERIENCES.map((exp) => (
             <article
               key={exp.id}
-              className="flex h-full flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 transition-colors duration-300 hover:border-[var(--border-strong)] sm:p-6"
+              className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--border-strong)] hover:shadow-[var(--card-shadow-hover)] sm:p-6"
             >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-5 top-0 h-px bg-gradient-to-r from-transparent via-[var(--border-strong)] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              />
               <div>
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
@@ -78,10 +82,10 @@ export function ExperienceSection({ locale }: ExperienceSectionProps) {
                     href={exp.link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="cursor-pointer inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[var(--text-primary)] transition-opacity hover:opacity-75"
+                    className="group/link cursor-pointer inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[var(--text-primary)] transition-opacity hover:opacity-80"
                   >
                     <span>{exp.link.label[locale]}</span>
-                    <ExternalLink className="h-3 w-3" />
+                    <ExternalLink className="h-3 w-3 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                   </a>
                 </div>
               )}

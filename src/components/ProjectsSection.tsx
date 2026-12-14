@@ -58,10 +58,10 @@ export function ProjectsSection({
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setActiveFilter(filter.key)}
-                    className={`cursor-pointer rounded-full px-3 py-1 font-mono text-[10px] font-medium tracking-wider transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)] ${
+                    className={`cursor-pointer rounded-full px-3 py-1 font-mono text-[10px] font-medium tracking-wider transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)] ${
                       isSelected
                         ? "bg-[var(--pill-bg)] text-[var(--pill-text)]"
-                        : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                        : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
                     }`}
                   >
                     {filter.label[locale]}
@@ -87,8 +87,14 @@ export function ProjectsSection({
               key={project.id}
               type="button"
               onClick={() => onSelectProject(project)}
-              className="group cursor-pointer relative flex min-h-[250px] w-full flex-col justify-between overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 text-left transition-colors duration-300 hover:border-[var(--border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)]"
+              className="group cursor-pointer relative flex min-h-[250px] w-full flex-col justify-between overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[var(--border-strong)] hover:shadow-[var(--card-shadow-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)]"
             >
+              {/* Subtle top hairline highlight on hover */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-5 top-0 h-px bg-gradient-to-r from-transparent via-[var(--border-strong)] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              />
+
               <div className="grid grid-cols-12 items-start gap-3">
                 {/* Left: Title & Category / Tech Stack */}
                 <div className="col-span-8 min-w-0">
@@ -102,7 +108,7 @@ export function ProjectsSection({
                     {project.techniques.slice(0, 3).map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]"
+                        className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-secondary)] transition-colors duration-200 group-hover:border-[var(--border-strong)]/60"
                       >
                         {tech}
                       </span>
@@ -119,7 +125,7 @@ export function ProjectsSection({
                         alt={project.title[locale]}
                         fill
                         sizes="(max-width: 768px) 30vw, 140px"
-                        className="object-cover"
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                       />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center p-2 text-center font-mono text-[9px] uppercase tracking-wider text-[var(--text-secondary)]">
@@ -136,8 +142,8 @@ export function ProjectsSection({
                   {project.objective[locale]}
                 </p>
 
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-primary)] transition-colors duration-200 group-hover:bg-[var(--pill-bg)] group-hover:text-[var(--pill-text)]">
-                  <ArrowUpRight className="h-4 w-4" />
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-primary)] transition-all duration-200 group-hover:scale-105 group-hover:border-[var(--pill-bg)] group-hover:bg-[var(--pill-bg)] group-hover:text-[var(--pill-text)]">
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
               </div>
             </button>

@@ -19,6 +19,11 @@ export function Footer({ locale, onCopyEmail }: FooterProps) {
           style={{ backgroundImage: "var(--cta-spotlight)" }}
           className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 transition-colors duration-300 sm:p-10"
         >
+          {/* Subtle architectural dot-matrix accent on right side of CTA banner */}
+          <div
+            aria-hidden="true"
+            className="bg-editorial-dots pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_60%_80%_at_85%_50%,black_10%,transparent_75%)]"
+          />
           <div className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             {/* Left Big Display Statement */}
             <div className="lg:col-span-5">
@@ -57,14 +62,14 @@ export function Footer({ locale, onCopyEmail }: FooterProps) {
               <button
                 type="button"
                 onClick={onCopyEmail}
-                className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[var(--pill-bg)] px-5 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--pill-text)] transition-colors duration-300 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)]"
+                className="group cursor-pointer inline-flex items-center gap-2 rounded-full bg-[var(--pill-bg)] px-5 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--pill-text)] transition-all duration-200 hover:-translate-y-0.5 hover:opacity-95 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)]"
               >
                 <span>
                   {locale === "en"
                     ? "LET'S WORK TOGETHER"
                     : "MARI BERKOLABORASI"}
                 </span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
             </div>
 

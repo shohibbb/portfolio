@@ -14,6 +14,7 @@ import {
   Wrench,
   CheckCircle2,
   Send,
+  ArrowUpRight,
 } from "lucide-react";
 import {
   CERTIFICATES,
@@ -162,9 +163,12 @@ export function CapabilitiesSection({
               {CAPABILITIES.map((cap) => {
                 const Icon = cap.icon;
                 return (
-                  <div key={cap.title.en} className="flex items-start gap-3.5">
-                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors duration-300">
-                      <Icon className="h-4 w-4" />
+                  <div
+                    key={cap.title.en}
+                    className="group flex items-start gap-3.5 rounded-xl p-2 -m-2 transition-colors duration-200 hover:bg-[var(--bg-surface)]/70"
+                  >
+                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-[var(--border-strong)] group-hover:bg-[var(--bg-elevated)]">
+                      <Icon className="h-4 w-4 transition-transform duration-200 group-hover:scale-105" />
                     </div>
                     <div>
                       <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
@@ -193,12 +197,12 @@ export function CapabilitiesSection({
                   {TOOLS.map((tool) => (
                     <div
                       key={tool.name}
-                      className="flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-2 transition-colors duration-300"
+                      className="group flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-2 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)]"
                     >
-                      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] font-mono text-[10px] font-bold text-[var(--text-primary)]">
+                      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] font-mono text-[10px] font-bold text-[var(--text-primary)] transition-colors duration-200 group-hover:border-[var(--border-strong)] group-hover:bg-[var(--pill-bg)] group-hover:text-[var(--pill-text)]">
                         {tool.code}
                       </span>
-                      <span className="truncate text-[11px] font-medium text-[var(--text-secondary)]">
+                      <span className="truncate text-[11px] font-medium text-[var(--text-secondary)] transition-colors duration-200 group-hover:text-[var(--text-primary)]">
                         {tool.name}
                       </span>
                     </div>
@@ -219,19 +223,22 @@ export function CapabilitiesSection({
                     key={cert.id}
                     type="button"
                     onClick={() => onSelectCertificate(cert)}
-                    className="cursor-pointer flex w-full items-center gap-3 px-4 py-3 text-left transition-colors duration-200 hover:bg-[var(--bg-elevated)]"
+                    className="group cursor-pointer flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors duration-200 hover:bg-[var(--bg-elevated)]"
                   >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-primary)]">
-                      <Award className="h-4 w-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="truncate text-xs font-semibold text-[var(--text-primary)]">
-                        {cert.title[locale]}
-                      </p>
-                      <p className="truncate font-mono text-[10px] text-[var(--text-secondary)]">
-                        {cert.issuer} · {cert.year}
-                      </p>
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-primary)] transition-colors duration-200 group-hover:border-[var(--border-strong)]">
+                        <Award className="h-4 w-4" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="truncate text-xs font-semibold text-[var(--text-primary)]">
+                          {cert.title[locale]}
+                        </p>
+                        <p className="truncate font-mono text-[10px] text-[var(--text-secondary)]">
+                          {cert.issuer} · {cert.year}
+                        </p>
+                      </div>
                     </div>
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)] opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--text-primary)] group-hover:opacity-100" />
                   </button>
                 ))}
 
@@ -268,12 +275,12 @@ export function CapabilitiesSection({
                 return (
                   <div
                     key={item.step}
-                    className="relative flex flex-col justify-between"
+                    className="group relative -m-2 flex flex-col justify-between rounded-xl p-2 transition-colors duration-200 hover:bg-[var(--bg-elevated)]/60"
                   >
                     <div>
                       <div className="flex items-center gap-2">
                         <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)] shrink-0">
-                          <span className="text-[var(--text-secondary)]">
+                          <span className="text-[var(--text-secondary)] transition-colors duration-200 group-hover:text-[var(--text-primary)]">
                             {item.step}
                           </span>
                           <span>{item.title[locale]}</span>
@@ -291,7 +298,7 @@ export function CapabilitiesSection({
                     </div>
 
                     <div className="mt-4 pt-2">
-                      <Icon className="h-4 w-4 text-[var(--text-secondary)]" />
+                      <Icon className="h-4 w-4 text-[var(--text-secondary)] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:text-[var(--text-primary)]" />
                     </div>
                   </div>
                 );

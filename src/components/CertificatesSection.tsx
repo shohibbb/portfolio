@@ -20,27 +20,32 @@ export function CertificatesSection({
   return (
     <section
       id="certificates"
-      className="py-10 transition-colors duration-300 sm:py-14"
+      className="py-14 transition-colors duration-300 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-          <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-primary)]">
-            {locale === "en"
-              ? "VERIFIED CREDENTIALS"
-              : "KREDENSIAL & SERTIFIKAT"}
-          </h2>
+        <div className="flex flex-col justify-between gap-2 border-b border-[var(--border-subtle)] pb-6 sm:flex-row sm:items-end">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-secondary)]">
+              04 / {locale === "en" ? "CREDENTIALS & DOCS" : "KREDENSIAL & DOKUMEN"}
+            </p>
+            <h2 className="mt-2 font-editorial text-3xl font-bold uppercase tracking-tight text-[var(--text-primary)] sm:text-4xl">
+              {locale === "en"
+                ? "VERIFIED CREDENTIALS"
+                : "KREDENSIAL & SERTIFIKAT"}
+            </h2>
+          </div>
           <p className="font-mono text-[11px] text-[var(--text-secondary)]">
             {locale === "en" ? "CLICK TO INSPECT" : "KLIK UNTUK DETAIL"}
           </p>
         </div>
 
-        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {CERTIFICATES.map((cert) => (
             <button
               key={cert.id}
               type="button"
               onClick={() => onSelectCertificate(cert)}
-              className="group cursor-pointer flex h-full w-full flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-left transition-all duration-300 hover:-translate-y-1 hover:border-[var(--border-strong)] hover:shadow-[var(--card-shadow-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)]"
+              className="group cursor-pointer flex h-full w-full flex-col overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-[var(--card-shadow-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)]"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
                 {cert.previewImage ? (

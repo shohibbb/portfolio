@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail, MapPin, Globe, ArrowUpRight, Sparkles } from "lucide-react";
+import { Mail, MapPin, Globe, ArrowUpRight } from "lucide-react";
 import { PROFILE, type Locale } from "@/data/portfolio";
 
 interface FooterProps {
@@ -17,7 +17,7 @@ export function Footer({ locale, onCopyEmail }: FooterProps) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div
           style={{ backgroundImage: "var(--cta-spotlight)" }}
-          className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 transition-colors duration-300 sm:p-10"
+          className="relative overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 transition-colors duration-300 sm:p-10"
         >
           {/* Subtle architectural dot-matrix accent on right side of CTA banner */}
           <div
@@ -27,36 +27,33 @@ export function Footer({ locale, onCopyEmail }: FooterProps) {
           <div className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             {/* Left Big Display Statement */}
             <div className="lg:col-span-5">
-              <div className="flex items-start gap-2">
-                <h2 className="font-editorial text-4xl font-bold uppercase leading-[0.9] tracking-tight text-[var(--text-primary)] sm:text-5xl">
-                  {locale === "en" ? (
-                    <>
-                      LET&apos;S BUILD
-                      <br />
-                      SOMETHING
-                      <br />
-                      IMPACTFUL
-                    </>
-                  ) : (
-                    <>
-                      MARI BANGUN
-                      <br />
-                      SOLUSI YANG
-                      <br />
-                      BERDAMPAK
-                    </>
-                  )}
-                </h2>
-                <Sparkles className="mt-1 h-4 w-4 shrink-0 text-[var(--text-secondary)]" />
-              </div>
+              <h2 className="font-editorial text-4xl font-bold uppercase leading-[0.9] tracking-tight text-[var(--text-primary)] sm:text-5xl">
+                {locale === "en" ? (
+                  <>
+                    OPEN FOR
+                    <br />
+                    COLLABORATION
+                    <br />
+                    &amp; ROLES
+                  </>
+                ) : (
+                  <>
+                    TERBUKA UNTUK
+                    <br />
+                    KOLABORASI
+                    <br />
+                    &amp; PERAN BARU
+                  </>
+                )}
+              </h2>
             </div>
 
             {/* Center Pitch + Pill CTA */}
             <div className="space-y-4 lg:col-span-4">
               <p className="text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
                 {locale === "en"
-                  ? "Open for AI Engineering, Data Science, ETL pipeline roles, and collaborative projects."
-                  : "Terbuka untuk peran AI Engineering, Data Science, pipeline ETL, dan kolaborasi proyek."}
+                  ? "Available for AI Engineering, Data Science, and ETL pipeline work."
+                  : "Tersedia untuk peran AI Engineering, Data Science, dan pipeline ETL."}
               </p>
 
               <button
@@ -66,8 +63,8 @@ export function Footer({ locale, onCopyEmail }: FooterProps) {
               >
                 <span>
                   {locale === "en"
-                    ? "LET'S WORK TOGETHER"
-                    : "MARI BERKOLABORASI"}
+                    ? "START A CONVERSATION"
+                    : "MULAI DISKUSI"}
                 </span>
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>

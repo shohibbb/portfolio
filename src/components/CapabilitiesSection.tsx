@@ -7,25 +7,18 @@ import {
   Eye,
   Database,
   Code2,
-  Award,
   GraduationCap,
   Search,
   Compass,
   Wrench,
   CheckCircle2,
   Send,
-  ArrowUpRight,
 } from "lucide-react";
-import {
-  CERTIFICATES,
-  EDUCATION,
-  type CertificateItem,
-  type Locale,
-} from "@/data/portfolio";
+import { EDUCATION, type Locale } from "@/data/portfolio";
+import { ToolLogo, type ToolId } from "./ToolLogo";
 
 interface CapabilitiesSectionProps {
   locale: Locale;
-  onSelectCertificate: (cert: CertificateItem) => void;
 }
 
 const CAPABILITIES = [
@@ -79,16 +72,16 @@ const CAPABILITIES = [
   },
 ];
 
-const TOOLS = [
-  { code: "Py", name: "Python" },
-  { code: "PT", name: "PyTorch" },
-  { code: "TF", name: "TensorFlow" },
-  { code: "n8n", name: "n8n Flow" },
-  { code: "SQL", name: "SQL / ETL" },
-  { code: "SK", name: "Scikit-Learn" },
-  { code: "ST", name: "Streamlit" },
-  { code: "LK", name: "Looker" },
-  { code: "NX", name: "Next.js" },
+const TOOLS: { id: ToolId; name: string }[] = [
+  { id: "python", name: "Python" },
+  { id: "pytorch", name: "PyTorch" },
+  { id: "tensorflow", name: "TensorFlow" },
+  { id: "n8n", name: "n8n Flow" },
+  { id: "sql", name: "SQL / ETL" },
+  { id: "scikitlearn", name: "Scikit-Learn" },
+  { id: "streamlit", name: "Streamlit" },
+  { id: "looker", name: "Looker" },
+  { id: "nextjs", name: "Next.js" },
 ];
 
 const PROCESS_STEPS = [
@@ -139,36 +132,36 @@ const PROCESS_STEPS = [
   },
 ];
 
-export function CapabilitiesSection({
-  locale,
-  onSelectCertificate,
-}: CapabilitiesSectionProps) {
-  const featuredCerts = CERTIFICATES.slice(0, 2);
-
+export function CapabilitiesSection({ locale }: CapabilitiesSectionProps) {
   return (
     <section
       id="capabilities"
-      className="py-10 transition-colors duration-300 sm:py-14"
+      className="py-14 transition-colors duration-300 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Split Grid: Capabilities vs Tools & Certifications */}
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="border-b border-[var(--border-subtle)] pb-6">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-secondary)]">
+            02 / {locale === "en" ? "CAPABILITIES & STACK" : "KEAHLIAN & TEKNOLOGI"}
+          </p>
+          <h2 className="mt-2 font-editorial text-3xl font-bold uppercase tracking-tight text-[var(--text-primary)] sm:text-4xl">
+            {locale === "en" ? "CORE CAPABILITIES" : "KAPABILITAS UTAMA"}
+          </h2>
+        </div>
+
+        {/* Split Grid: Capabilities vs Tools & Education */}
+        <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Left: Core Capabilities (2x3) */}
           <div className="lg:col-span-7">
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-primary)]">
-              {locale === "en" ? "CORE CAPABILITIES" : "KAPABILITAS UTAMA"}
-            </h2>
-
-            <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-7 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-x-8 gap-y-7 sm:grid-cols-2">
               {CAPABILITIES.map((cap) => {
                 const Icon = cap.icon;
                 return (
                   <div
                     key={cap.title.en}
-                    className="group flex items-start gap-3.5 rounded-xl p-2 -m-2 transition-colors duration-200 hover:bg-[var(--bg-surface)]/70"
+                    className="group flex items-start gap-3.5 border-l border-[var(--border-subtle)] pl-4 transition-colors duration-200 hover:border-[var(--border-strong)]"
                   >
-                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-[var(--border-strong)] group-hover:bg-[var(--bg-elevated)]">
-                      <Icon className="h-4 w-4 transition-transform duration-200 group-hover:scale-105" />
+                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors duration-200 group-hover:border-[var(--border-strong)] group-hover:bg-[var(--bg-elevated)]">
+                      <Icon className="h-4 w-4" />
                     </div>
                     <div>
                       <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
@@ -184,74 +177,49 @@ export function CapabilitiesSection({
             </div>
           </div>
 
-          {/* Right: Tools & Technologies + Certifications & Education */}
+          {/* Right: Tools & Technologies Matrix + Education */}
           <div className="space-y-6 lg:col-span-5">
             <div>
-              <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-primary)]">
+              <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--text-secondary)]">
                 {locale === "en"
                   ? "TOOLS & TECHNOLOGIES"
                   : "PERANGKAT & TEKNOLOGI"}
-              </h2>
-              <div className="mt-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 transition-colors duration-300">
-                <div className="grid grid-cols-3 gap-2.5">
-                  {TOOLS.map((tool) => (
-                    <div
-                      key={tool.name}
-                      className="group flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-2 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)]"
-                    >
-                      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] font-mono text-[10px] font-bold text-[var(--text-primary)] transition-colors duration-200 group-hover:border-[var(--border-strong)] group-hover:bg-[var(--pill-bg)] group-hover:text-[var(--pill-text)]">
-                        {tool.code}
-                      </span>
-                      <span className="truncate text-[11px] font-medium text-[var(--text-secondary)] transition-colors duration-200 group-hover:text-[var(--text-primary)]">
-                        {tool.name}
-                      </span>
-                    </div>
-                  ))}
-                </div>
+              </h3>
+              <div className="mt-3 grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--border-subtle)]">
+                {TOOLS.map((tool) => (
+                  <div
+                    key={tool.id}
+                    className="group flex items-center gap-2.5 bg-[var(--bg-surface)] px-3 py-3 transition-colors duration-200 hover:bg-[var(--bg-elevated)]"
+                  >
+                    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors duration-200 group-hover:border-[var(--border-strong)] group-hover:bg-[var(--pill-bg)] group-hover:text-[var(--pill-text)]">
+                      <ToolLogo
+                        id={tool.id}
+                        className="h-4 w-4 transition-transform duration-200 group-hover:scale-105"
+                      />
+                    </span>
+                    <span className="truncate text-[11px] font-medium text-[var(--text-secondary)] transition-colors duration-200 group-hover:text-[var(--text-primary)]">
+                      {tool.name}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
 
             <div>
-              <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-primary)]">
-                {locale === "en"
-                  ? "CERTIFICATIONS & EDUCATION"
-                  : "SERTIFIKASI & PENDIDIKAN"}
-              </h2>
-              <div className="mt-4 divide-y divide-[var(--border-subtle)] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-colors duration-300">
-                {featuredCerts.map((cert) => (
-                  <button
-                    key={cert.id}
-                    type="button"
-                    onClick={() => onSelectCertificate(cert)}
-                    className="group cursor-pointer flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors duration-200 hover:bg-[var(--bg-elevated)]"
-                  >
-                    <div className="flex min-w-0 items-center gap-3">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-primary)] transition-colors duration-200 group-hover:border-[var(--border-strong)]">
-                        <Award className="h-4 w-4" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="truncate text-xs font-semibold text-[var(--text-primary)]">
-                          {cert.title[locale]}
-                        </p>
-                        <p className="truncate font-mono text-[10px] text-[var(--text-secondary)]">
-                          {cert.issuer} · {cert.year}
-                        </p>
-                      </div>
-                    </div>
-                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)] opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--text-primary)] group-hover:opacity-100" />
-                  </button>
-                ))}
-
+              <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--text-secondary)]">
+                {locale === "en" ? "EDUCATION" : "PENDIDIKAN"}
+              </h3>
+              <div className="mt-3 divide-y divide-[var(--border-subtle)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-colors duration-300">
                 {EDUCATION.map((edu) => (
-                  <div key={edu.id} className="flex items-center gap-3 px-4 py-3">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-primary)]">
+                  <div key={edu.id} className="flex items-start gap-3 px-4 py-3.5">
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-primary)]">
                       <GraduationCap className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-semibold text-[var(--text-primary)]">
+                      <p className="text-xs font-semibold text-[var(--text-primary)]">
                         {edu.degree[locale]}
                       </p>
-                      <p className="truncate font-mono text-[10px] text-[var(--text-secondary)]">
+                      <p className="mt-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
                         {edu.institution} · {edu.period}
                       </p>
                     </div>
@@ -262,43 +230,34 @@ export function CapabilitiesSection({
           </div>
         </div>
 
-        {/* 5-Step Horizontal Workflow / Process Bar */}
-        <div className="mt-12">
-          <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-primary)]">
+        {/* 5-Step Horizontal Workflow / Process Hairline Strip */}
+        <div className="mt-14">
+          <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--text-secondary)]">
             {locale === "en" ? "WORKFLOW & PROCESS" : "ALUR KERJA & PROSES"}
-          </h2>
+          </h3>
 
-          <div className="mt-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 transition-colors duration-300 sm:p-6">
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
-              {PROCESS_STEPS.map((item, idx) => {
+          <div className="mt-3 border-y border-[var(--border-subtle)] transition-colors duration-300">
+            <div className="grid grid-cols-1 divide-y divide-[var(--border-subtle)] sm:grid-cols-2 sm:divide-x lg:grid-cols-5 lg:divide-y-0">
+              {PROCESS_STEPS.map((item) => {
                 const Icon = item.icon;
                 return (
                   <div
                     key={item.step}
-                    className="group relative -m-2 flex flex-col justify-between rounded-xl p-2 transition-colors duration-200 hover:bg-[var(--bg-elevated)]/60"
+                    className="group flex flex-col justify-between px-4 py-5 transition-colors duration-200 hover:bg-[var(--bg-surface)]/70"
                   >
                     <div>
-                      <div className="flex items-center gap-2">
-                        <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)] shrink-0">
-                          <span className="text-[var(--text-secondary)] transition-colors duration-200 group-hover:text-[var(--text-primary)]">
-                            {item.step}
-                          </span>
-                          <span>{item.title[locale]}</span>
-                        </div>
-                        {idx < PROCESS_STEPS.length - 1 && (
-                          <div
-                            aria-hidden="true"
-                            className="hidden h-px flex-1 border-b border-dashed border-[var(--line-arc)] lg:block"
-                          />
-                        )}
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-editorial text-2xl font-bold tracking-tight text-[var(--text-secondary)] transition-colors duration-200 group-hover:text-[var(--text-primary)]">
+                          {item.step}
+                        </span>
+                        <Icon className="h-4 w-4 text-[var(--text-secondary)] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:text-[var(--text-primary)]" />
                       </div>
-                      <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                      <h4 className="mt-2 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
+                        {item.title[locale]}
+                      </h4>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
                         {item.desc[locale]}
                       </p>
-                    </div>
-
-                    <div className="mt-4 pt-2">
-                      <Icon className="h-4 w-4 text-[var(--text-secondary)] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:text-[var(--text-primary)]" />
                     </div>
                   </div>
                 );

@@ -138,13 +138,7 @@ export function PortfolioApp() {
           locale={locale}
           onSelectProject={setSelectedProject}
         />
-        <CapabilitiesSection
-          locale={locale}
-          onSelectCertificate={(cert) => {
-            setActivePdfIndex(0);
-            setSelectedCertificate(cert);
-          }}
-        />
+        <CapabilitiesSection locale={locale} />
         <ExperienceSection locale={locale} />
         <CertificatesSection
           locale={locale}

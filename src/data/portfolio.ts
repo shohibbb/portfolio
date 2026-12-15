@@ -110,9 +110,18 @@ export const PROFILE = {
     docsUrl: "https://doi.org/10.22219/kinetik.v10i3.2280",
   },
   languages: [
-    { name: { en: "Indonesian", id: "Bahasa Indonesia" }, level: { en: "Native / Bilingual", id: "Penutur Asli" } },
-    { name: { en: "English", id: "Bahasa Inggris" }, level: { en: "Professional Working", id: "Profesional" } },
-    { name: { en: "Arabic", id: "Bahasa Arab" }, level: { en: "Elementary", id: "Dasar" } },
+    {
+      name: { en: "Indonesian", id: "Bahasa Indonesia" },
+      level: { en: "Native / Bilingual", id: "Penutur Asli" },
+    },
+    {
+      name: { en: "English", id: "Bahasa Inggris" },
+      level: { en: "Professional Working", id: "Profesional" },
+    },
+    {
+      name: { en: "Arabic", id: "Bahasa Arab" },
+      level: { en: "Elementary", id: "Dasar" },
+    },
   ],
 };
 
@@ -131,7 +140,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     id: "data-eng",
-    title: { en: "Data Engineering & Analytics", id: "Data Engineering & Analitik" },
+    title: {
+      en: "Data Engineering & Analytics",
+      id: "Data Engineering & Analitik",
+    },
     items: [
       "ETL Pipelines (Apache NiFi)",
       "n8n Automation",
@@ -235,7 +247,10 @@ export const EXPERIENCES: ExperienceItem[] = [
     location: "Bandung, West Java, Indonesia",
     period: { en: "May 2026", id: "Mei 2026" },
     type: "work",
-    metrics: ["5.00/5.00 Mentee Rating", "88% Graduation Rate (+3,000 Learners)"],
+    metrics: [
+      "5.00/5.00 Mentee Rating",
+      "88% Graduation Rate (+3,000 Learners)",
+    ],
     highlights: {
       en: [
         "Guided several capstone project teams across 6 intensive mentoring sessions on AI engineering and technical implementations.",
@@ -257,7 +272,11 @@ export const EXPERIENCES: ExperienceItem[] = [
     location: "Bandung, West Java, Indonesia",
     period: { en: "Sep 2024 – Jul 2025", id: "Sep 2024 – Jul 2025" },
     type: "program",
-    metrics: ["81.30% GRU Sentiment", "97% Image Classification", "0.88 PCA Silhouette"],
+    metrics: [
+      "81.30% GRU Sentiment",
+      "97% Image Classification",
+      "0.88 PCA Silhouette",
+    ],
     highlights: {
       en: [
         "Built a GRU-based sentiment analysis model on Google Play reviews achieving 81.30% accuracy, and an animal image classifier reaching 97% accuracy.",
@@ -350,7 +369,13 @@ export const PROJECTS: ProjectItem[] = [
       en: "Evaluate the vulnerability of classical machine learning and transformer-based NLP models on medical text classification tasks.",
       id: "Mengevaluasi kerentanan model machine learning klasik dan transformer-based NLP pada tugas klasifikasi teks medis.",
     },
-    techniques: ["TextAttack", "TextFooler", "Transformers", "Adversarial Perturbation", "Python"],
+    techniques: [
+      "TextAttack",
+      "TextFooler",
+      "Transformers",
+      "Adversarial Perturbation",
+      "Python",
+    ],
     modeling: {
       en: "Classical ML classifiers & Transformer-based NLP models tested under semantic-preserving adversarial perturbations.",
       id: "Klasifikator ML klasik & model NLP berbasis Transformer yang diuji dengan perturbasi adversarial penjaga makna.",
@@ -384,7 +409,13 @@ export const PROJECTS: ProjectItem[] = [
       en: "Build an educational web platform to detect and introduce Indonesian batik patterns interactively.",
       id: "Membangun platform web edukatif untuk mendeteksi dan mengenalkan pola batik Indonesia secara interaktif.",
     },
-    techniques: ["CNN", "Image Classification", "HTML", "Bootstrap", "JavaScript"],
+    techniques: [
+      "CNN",
+      "Image Classification",
+      "HTML",
+      "Bootstrap",
+      "JavaScript",
+    ],
     modeling: {
       en: "Convolutional Neural Network (CNN) integrated into a responsive web interface.",
       id: "Convolutional Neural Network (CNN) yang terintegrasi ke antarmuka web responsif.",
@@ -445,7 +476,13 @@ export const PROJECTS: ProjectItem[] = [
       en: "Identify customer purchasing segments from unlabeled fashion retail transaction data.",
       id: "Mengidentifikasi pola pembelian pelanggan pada data penjualan fashion retail tanpa label.",
     },
-    techniques: ["PCA", "Clustering", "XGBoost", "Logistic Regression", "Scikit-Learn"],
+    techniques: [
+      "PCA",
+      "Clustering",
+      "XGBoost",
+      "Logistic Regression",
+      "Scikit-Learn",
+    ],
     modeling: {
       en: "PCA feature reduction combined with unsupervised clustering and supervised classification.",
       id: "Reduksi fitur PCA yang dipadukan dengan clustering dan klasifikasi terawasi.",
@@ -470,12 +507,20 @@ export const PROJECTS: ProjectItem[] = [
       id: "Analisis Regresi Rating Film & TV Shows Netflix",
     },
     category: "machine-learning",
-    categoryLabel: { en: "Data Analysis & Stats", id: "Analisis Data & Statistik" },
+    categoryLabel: {
+      en: "Data Analysis & Stats",
+      id: "Analisis Data & Statistik",
+    },
     objective: {
       en: "Investigate key statistical factors influencing movie and TV show ratings on Netflix.",
       id: "Mengetahui faktor-faktor statistik yang memengaruhi rating film dan TV shows di Netflix.",
     },
-    techniques: ["EDA", "Regression Modeling", "Statistical Analysis", "Python"],
+    techniques: [
+      "EDA",
+      "Regression Modeling",
+      "Statistical Analysis",
+      "Python",
+    ],
     modeling: {
       en: "Exploratory Data Analysis and regression modeling across content metadata.",
       id: "Exploratory Data Analysis dan pemodelan regresi pada metadata konten.",
@@ -484,7 +529,8 @@ export const PROJECTS: ProjectItem[] = [
       en: "Identified statistically significant variables contributing to Netflix content ratings and summarized findings in a research poster.",
       id: "Mengidentifikasi variabel signifikan yang berkontribusi terhadap rating Netflix dan merangkumnya dalam poster riset.",
     },
-    embedUrl: "https://drive.google.com/file/d/1e1JwdKT5rbnaXMUZIA18f5VCooPl05bx/preview",
+    embedUrl:
+      "https://drive.google.com/file/d/1e1JwdKT5rbnaXMUZIA18f5VCooPl05bx/preview",
     links: [
       {
         label: { en: "Research Poster", id: "Poster Riset" },
@@ -653,10 +699,7 @@ export const CERTIFICATES: CertificateItem[] = [
     year: "2023",
     category: "documentation",
     previewImage: "/images/pesmaba-committee.webp",
-    gallery: [
-      "/images/pesmaba-committee.webp",
-      "/images/lo-participant.webp",
-    ],
+    gallery: ["/images/pesmaba-committee.webp", "/images/lo-participant.webp"],
     description: {
       en: "Committee documentation from the PESMABA orientation event serving in the Liaison Officer (LO) division alongside participants.",
       id: "Dokumentasi kepanitiaan PESMABA saat bertugas sebagai divisi Liaison Officer (LO) bersama peserta.",

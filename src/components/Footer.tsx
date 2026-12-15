@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail, MapPin, Globe, ArrowUpRight } from "lucide-react";
+import { Mail, MapPin, Globe, ArrowUpRight, Download } from "lucide-react";
 import { PROFILE, type Locale } from "@/data/portfolio";
 
 interface FooterProps {
@@ -56,18 +56,32 @@ export function Footer({ locale, onCopyEmail }: FooterProps) {
                   : "Tersedia untuk peran AI Engineering, Data Science, dan pipeline ETL."}
               </p>
 
-              <button
-                type="button"
-                onClick={onCopyEmail}
-                className="group cursor-pointer inline-flex items-center gap-2 rounded-full bg-[var(--pill-bg)] px-5 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--pill-text)] transition-all duration-200 hover:-translate-y-0.5 hover:opacity-95 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)]"
-              >
-                <span>
-                  {locale === "en"
-                    ? "START A CONVERSATION"
-                    : "MULAI DISKUSI"}
-                </span>
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </button>
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={onCopyEmail}
+                  className="group cursor-pointer inline-flex items-center gap-2 rounded-full bg-[var(--pill-bg)] px-5 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--pill-text)] transition-all duration-200 hover:-translate-y-0.5 hover:opacity-95 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)]"
+                >
+                  <span>
+                    {locale === "en"
+                      ? "START A CONVERSATION"
+                      : "MULAI DISKUSI"}
+                  </span>
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </button>
+
+                <a
+                  href={PROFILE.skillsetPdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group cursor-pointer inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2.5 font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--text-primary)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)]"
+                >
+                  <span>
+                    {locale === "en" ? "DOWNLOAD CV" : "UNDUH CV"}
+                  </span>
+                  <Download className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-y-0.5" />
+                </a>
+              </div>
             </div>
 
             {/* Right Contact Details */}

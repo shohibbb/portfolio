@@ -1,10 +1,23 @@
 "use client";
 
 import { ExternalLink } from "lucide-react";
-import { EXPERIENCES, type Locale } from "@/data/portfolio";
+import { EXPERIENCES, type ExperienceItem, type Locale } from "@/data/portfolio";
 
 interface ExperienceSectionProps {
   locale: Locale;
+}
+
+function getTrackLabel(exp: ExperienceItem, locale: Locale): string {
+  if (exp.id === "dot-etl") return "ETL TRACK";
+  if (exp.id === "dot-ai-intern") return "AI TRACK";
+  if (exp.id.startsWith("dicoding")) {
+    return locale === "en" ? "MENTORING & REVIEW" : "MENTORING & REVIEW";
+  }
+  if (exp.type === "program") return "PROGRAM";
+  if (exp.type === "leadership") {
+    return locale === "en" ? "LEADERSHIP" : "KEPEMIMPINAN";
+  }
+  return "WORK";
 }
 
 export function ExperienceSection({ locale }: ExperienceSectionProps) {
@@ -38,10 +51,15 @@ export function ExperienceSection({ locale }: ExperienceSectionProps) {
             >
               {/* Left Column: Period, Organization & Location */}
               <div className="lg:col-span-4">
-                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--text-secondary)]">
-                  {exp.period[locale]}
-                </p>
-                <p className="mt-1.5 text-sm font-semibold text-[var(--text-primary)]">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
+                    {getTrackLabel(exp, locale)}
+                  </span>
+                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--text-secondary)]">
+                    {exp.period[locale]}
+                  </p>
+                </div>
+                <p className="mt-2 text-sm font-semibold text-[var(--text-primary)]">
                   {exp.organization}
                 </p>
                 <p className="mt-0.5 font-mono text-[11px] text-[var(--text-secondary)]">
@@ -61,7 +79,7 @@ export function ExperienceSection({ locale }: ExperienceSectionProps) {
                       href={exp.link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group/link cursor-pointer inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[var(--text-primary)] transition-opacity hover:opacity-80"
+                      className="group/link cursor-pointer inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[var(--accent-primary)] transition-opacity hover:opacity-80"
                     >
                       <span>{exp.link.label[locale]}</span>
                       <ExternalLink className="h-3 w-3 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />

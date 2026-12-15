@@ -147,7 +147,7 @@ export function Hero({ locale, onCopyEmail }: HeroProps) {
               >
                 <div>
                   <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--text-secondary)]">
-                    <span className="inline-flex h-2 w-2 rounded-full bg-[var(--text-primary)] ring-4 ring-[var(--text-primary)]/15" />
+                    <span className="inline-flex h-2 w-2 rounded-full bg-[var(--status-available)] ring-4 ring-emerald-500/15" />
                     <span>
                       {locale === "en" ? "AVAILABLE FOR" : "TERSEDIA UNTUK"}
                     </span>

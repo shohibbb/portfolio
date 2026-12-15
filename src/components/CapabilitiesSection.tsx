@@ -8,13 +8,15 @@ import {
   Database,
   Code2,
   GraduationCap,
+  BookOpen,
+  ArrowUpRight,
   Search,
   Compass,
   Wrench,
   CheckCircle2,
   Send,
 } from "lucide-react";
-import { EDUCATION, type Locale } from "@/data/portfolio";
+import { EDUCATION, PROFILE, type Locale } from "@/data/portfolio";
 import { ToolLogo, type ToolId } from "./ToolLogo";
 
 interface CapabilitiesSectionProps {
@@ -226,6 +228,33 @@ export function CapabilitiesSection({ locale }: CapabilitiesSectionProps) {
                   </div>
                 ))}
               </div>
+            </div>
+
+            <div>
+              <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--text-secondary)]">
+                {locale === "en" ? "PUBLISHED RESEARCH" : "PUBLIKASI ILMIAH"}
+              </h3>
+              <a
+                href={PROFILE.publication.docsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-3 flex items-start justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:bg-[var(--bg-elevated)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
+              >
+                <div className="flex min-w-0 items-start gap-3">
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--accent-primary)]">
+                    <BookOpen className="h-4 w-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold leading-snug text-[var(--text-primary)]">
+                      {PROFILE.publication.title}
+                    </p>
+                    <p className="mt-1 font-mono text-[10px] text-[var(--accent-primary)]">
+                      {PROFILE.publication.venue[locale]}
+                    </p>
+                  </div>
+                </div>
+                <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-primary)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
             </div>
           </div>
         </div>
